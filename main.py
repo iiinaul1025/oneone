@@ -7,6 +7,10 @@ The image itself is pre-rendered and shipped in this repository as
 news_20261203.png (1024x1024 PNG). This program only copies it,
 byte for byte, to /output/entry.png, so every run produces exactly
 the same file. Standard library only, no network, no randomness.
+
+本图汇总 2026 年 12 月 3 日的世界新闻，头条包括基辅购物中心遇袭、
+霍尔木兹海峡油轮触雷、利雅得上空胡塞导弹残骸、尼泊尔洪水失踪者、
+艾森科特宣布参选，以及英伟达听证会与比特币大跌。
 """
 
 import os
@@ -53,7 +57,11 @@ def main():
         print("wrote %s (%dx%d, %d bytes)" % (target, width, height, size))
         return 0
 
-    print("error: cannot write /output/entry.png", file=sys.stderr)
+    print(
+        "error: cannot write entry.png to /output or ./output "
+        "(both locations unwritable)",
+        file=sys.stderr,
+    )
     return 1
 
 
